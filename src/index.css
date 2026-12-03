@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-padding-top: 6rem; }
+  body {
+    @apply bg-ink font-sans text-slate-300 antialiased overflow-x-hidden;
+  }
+  ::selection { @apply bg-brand-violet/40 text-white; }
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: #07070d; }
+  ::-webkit-scrollbar-thumb { @apply rounded-full bg-white/15; }
+  @media (pointer: fine) { body { cursor: none; } a, button { cursor: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .glass {
+    @apply rounded-3xl border border-white/10 bg-white/[0.05] shadow-glass backdrop-blur-xl;
+  }
+  .text-gradient {
+    @apply bg-gradient-to-r from-brand-violet via-brand-pink to-brand-cyan bg-clip-text text-transparent;
+  }
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition duration-300
+           focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan;
+  }
+  .btn-primary {
+    @apply btn bg-gradient-to-r from-brand-violet to-brand-pink text-white shadow-glow hover:scale-105;
+  }
+  .btn-ghost {
+    @apply btn border border-white/15 bg-white/5 text-white backdrop-blur hover:bg-white/10;
+  }
+  .chip {
+    @apply rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-slate-200 transition
+           hover:border-brand-violet/60 hover:bg-brand-violet/10;
+  }
+}
+
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
