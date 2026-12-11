@@ -5,7 +5,7 @@ export const profile = {
   degree: 'B.Sc. in Computer Science & Engineering',
   university: 'Daffodil International University',
   location: 'Dhaka, Bangladesh',
-  image: '/images/profile.jpg',
+  image: '/images/profile1.jpg',
   email: 'rahman2305101929@diu.edu.bd',
   github: '', // e.g. https://github.com/username
   linkedin: '', // e.g. https://linkedin.com/in/username
